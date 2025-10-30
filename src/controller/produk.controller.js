@@ -55,10 +55,9 @@ export default {
 
   async create(req, res) {
     try {
-      const { name, description, price, stock } = req.body;
+      const { name, description, price } = req.body;
 
       const parsedPrice = parseFloat(price) || 0;
-      const parsedStock = parseInt(stock) || 0;
 
       let imageUrl = null;
 
@@ -89,7 +88,6 @@ export default {
             name,
             description,
             price: parsedPrice,
-            stock: parsedStock,
             image: imageUrl,
           },
         ])
@@ -115,10 +113,9 @@ export default {
   async update(req, res) {
     try {
       const { id } = req.params;
-      const { name, description, price, stock } = req.body;
+      const { name, description, price } = req.body;
 
       const parsedPrice = parseFloat(price) || 0;
-      const parsedStock = parseInt(stock) || 0;
 
       let imageUrl = req.body.image || null;
 
@@ -168,7 +165,6 @@ export default {
           name,
           description,
           price: parsedPrice,
-          stock: parsedStock,
           image: imageUrl,
           updated_at: new Date(),
         })

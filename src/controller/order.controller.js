@@ -56,6 +56,36 @@ export default {
     });
   },
 
+  async getByPesananId(req, res) {
+    const { id } = req.params;
+    const { data, error } = await supabase
+      .from("order_items")
+      .select(`*, products(id, name, price, image)`)
+      .eq("pesanan_id", id);
+
+    if (error) {
+      return res.status(404).json({
+        status: false,
+        pesan: "order tidak ditemukan",
+        error: error.message,
+      });
+    }
+
+    if (data.length === 0) {
+      return res.status(404).json({
+        status: false,
+        pesan: "Belum ada order pada pesanan ini",
+        data: [],
+      });
+    }
+
+    return res.status(200).json({
+      status: true,
+      pesan: "Berhasil",
+      data,
+    });
+  },
+
   /**
    * @param {import('express').Request} req
    * @param {import('express').Response} res

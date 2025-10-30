@@ -120,6 +120,34 @@ export default {
    * @param {import('express').Request} req
    * @param {import('express').Response} res
    */
+
+  async updateUserOrder(req, res) {
+    const { id } = req.params;
+    const { status } = req.body;
+    const { data, error } = await supabase
+      .from("pesanan")
+      .update({ status })
+      .eq("id", id)
+      .select();
+
+    if (error) {
+      return res.status(400).json({
+        status: false,
+        pesan: "Gagal memperbarui pesanan",
+        error: error.message,
+      });
+    }
+    return res.status(200).json({
+      status: true,
+      pesan: "pesanan berhasil diperbarui",
+      data: data[0],
+    });
+  },
+
+  /**
+   * @param {import('express').Request} req
+   * @param {import('express').Response} res
+   */
   async remove(req, res) {
     const { id } = req.params;
 

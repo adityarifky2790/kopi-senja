@@ -72,11 +72,25 @@ router.put("/produk_reviews/:id", authMiddleware, reviewController.update);
 router.delete("/produk_reviews/:id", reviewController.remove);
 
 //order routes
-router.get("/orders", authMiddleware, orderController.getAll);
-router.get("/orders/:id", authMiddleware, orderController.getById);
-router.post("/orders", authMiddleware, orderController.create);
+// Admin
+router.get("/orders", authMiddleware, adminMiddleware, orderController.getAll);
+router.get(
+  "/orders/:id",
+  authMiddleware,
+  adminMiddleware,
+  orderController.getById
+);
+router.post("/orders", authMiddleware, adminMiddleware, orderController.create);
 router.put("/orders/:id", authMiddleware, orderController.update);
-router.delete("/orders/:id", orderController.remove);
+router.delete(
+  "/orders/:id",
+  authMiddleware,
+  adminMiddleware,
+  orderController.remove
+);
+// Member
+router.get("/myorders/:id", orderController.getByPesananId);
+router.put("/myorders/:id", pesananController.updateUserOrder);
 
 // Keranjang routes
 router.get("/carts", authMiddleware, keranjangController.getAll);
